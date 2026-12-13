@@ -1,8 +1,17 @@
 # Smart Director Settings (`UltimateAI_Director.ini`)
 
-Open `SparkingZERO\Binaries\Win64\Plugins\UltimateAI_Director.ini` in Notepad to customize how the optional Director behaves. Use `1` for ON and `0` for OFF, save the file, and restart the game.
+These settings apply to the optional **v1.5.0 Director**, not Core. Start with the INI from `ultimateai_director_optional_v150.zip`. Open `SparkingZERO\Binaries\Win64\Plugins\UltimateAI_Director.ini` in Notepad. For switches, use `1` for ON and `0` for OFF. Save and restart the game.
 
-> **Using another transformation mod?** Set **`allow_transforms=0`** under `[Director]` so Ultimate AI leaves transformations and fusions completely untouched.
+## Which control should I change?
+
+| Goal | Edit in the existing section | What stays on |
+|---|---|---|
+| Enable V4 assistance | `[Director]` → `enabled=1`; `[NeuralNet]` → `residual=1`, `model=4` | Core and the Director rules. Other settings keep their existing values. |
+| Keep the rules but turn off neural assistance | `[NeuralNet]` → `residual=0` | Core and enabled Director rules. |
+| Turn off Director help with transformations and fusions | `[Director]` → `allow_transforms=0` | Core, the game's own decisions and other enabled Director features. |
+| Disable the Director | `[Director]` → `enabled=0` | Core. To unload the plugin entirely, [remove the Director pair](INSTALL.md#remove-or-roll-back). |
+
+`allow_transforms=0` stops the Director's assistance with both transformations and fusions. It **does not** undo Core changes, restore vanilla behavior, prevent all transformations or guarantee compatibility with another mod. There is no HP trigger, cooldown slider or transformation profile selector in v1.5.0.
 
 ---
 
@@ -11,7 +20,7 @@ Open `SparkingZERO\Binaries\Win64\Plugins\UltimateAI_Director.ini` in Notepad to
 | Setting | Default | What It Does |
 |---|---|---|
 | `enabled` | `1` | Master switch for the Smart Director (`0` disables it). |
-| `allow_transforms` | `1` | Set to `0` to leave transformations and fusions completely untouched (recommended when pairing with transform mods). |
+| `allow_transforms` | `1` | Set to `0` to disable the Director's assistance with both transformations and fusions. |
 | `fix_chase_change` | `1` | Fixes Chase Change tag-in bugs and prevents wasted mid-KO tag chases. |
 | `enable_tech_swaps` | `1` | Lets the CPU upgrade into sharper combo extensions and defensive reactions. |
 | `air_tech_swap` | `0` | Extra mid-air dash follow-ups (off by default). |
@@ -41,22 +50,24 @@ Guides the CPU's choices live based on distance, equipped skill ranges, and equi
 | `residual` | `1` | Turn Smart Assist ON (`1`) or OFF (`0`). |
 | `gain` | `16` | How strongly Smart Assist nudges decisions (`0`–`30`). |
 | `max_delta` | `10` | Maximum limit on how far Smart Assist can shift any choice (`0`–`20`). |
-| `model` | `3` | Assist version (`3` = latest distance + skill + capsule assist, `2` = older version). |
+| `model` | `4` | V4 is the v1.5.0 default. Reusing a V3 settings file can keep the previous model selected. |
 
-**Quick Presets:**
-- **Off:** `residual=0`
+**Neural assistance examples** (keep `model=4`; these do not switch off Core or the Director rules):
+- **Neural assistance off:** `residual=0`
 - **Light:** `residual=1`, `max_delta=8`, `gain=8`
 - **Default:** `residual=1`, `max_delta=10`, `gain=16`
 - **Strong:** `residual=1`, `max_delta=14`, `gain=22`
 
 ---
 
-## Default File (Copy/Paste Reset)
+## Restore the shipped v1.5.0 INI
+
+Back up your INI, then replace its contents with the block below. Restart the game. This also resets `allow_transforms` to `1`.
 
 ```ini
 [Director]
 enabled=1
-; Set allow_transforms=0 if you use another transformation mod and want transformations/fusions untouched
+; Set this to 0 if another mod controls transformations and fusions.
 allow_transforms=1
 fix_chase_change=1
 enable_tech_swaps=1
@@ -72,7 +83,7 @@ level_prob_hook=1
 kit_skills=1
 
 [NeuralNet]
-model=3
+model=4
 residual=1
 max_delta=10
 gain=16

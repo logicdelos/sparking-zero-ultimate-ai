@@ -1,22 +1,22 @@
 # Ultimate AI for DRAGON BALL: Sparking! ZERO
 
-**Ultimate AI** upgrades the CPU in *DRAGON BALL: Sparking! ZERO* so it fights more like a real player — longer combos, real defense, vanish wars, natural transformations and fusions, and far fewer wasted Ultimates.
+Ultimate AI changes CPU combo follow-ups, defense, Ki use and team decisions. For **offline play only** on PC Steam build `26908194`, including Exhibition and CPU vs. CPU.
 
-*For offline, Exhibition, and CPU vs. CPU play only. Do not use online.*
+## [Download v1.5.0 on GameBanana](https://gamebanana.com/mods/753773)
 
----
+| What do I need? | Download |
+|---|---|
+| First install | [Core](https://gamebanana.com/dl/1930601) — `ultimateai_core_v150.zip`. Works on its own, with Unverum or a manual install. |
+| Already have v1.4.5 Core | Keep it. The three game files are identical. No update needed for Core-only play. |
+| Optional help with attack and defense decisions | [Smart Director V4](https://gamebanana.com/dl/1930602) — `ultimateai_director_optional_v150.zip`. Requires Core and a compatible ASI loader. Replace both the plugin and settings file. |
 
-## What's Inside
+If [GitHub Releases](https://github.com/logicdelos/sparking-zero-ultimate-ai/releases) shows v1.4.5, use GameBanana for V4. GitHub's automatic source archives are not the mod.
 
-- **Main AI Mod (Required):** Overhauls how every CPU style fights — unlocking Sonic Sway, Super Counters, Z-Counter vanish battles, step-in rush combos, Chase Changes, and smarter transformations/fusions while still scaling with CPU Level (`1`–`20`).
-- **Smart Director Add-On (Optional, Recommended):** A lightweight plugin (`UltimateAI_Director.asi`) that gives the CPU live fight awareness — better distance checks before firing skills/Ultimates, fewer repetitive loops, Better Combat NEO compatibility, and simple Notepad toggles (including turning off transformations if you use another transform mod).
+**Where is Ultimate in the menu?** In v1.5.0, use the game's existing CPU difficulty and strategy choices. Core changes shared AI data, not just one opponent. There is no separate Ultimate setting or Active badge. The optional Director uses an INI file, not an in-game menu.
 
----
+## Guides
 
-## Guides & Links
-
-- **[Installation Guide](docs/INSTALL.md)** — Unverum install, Manual install (no Unverum), and Smart Director setup
-- **[CPU Strategies](docs/CPU_STRATEGIES.md)** — All 15 Strategy capsules and how each CPU style plays
-- **[Director Settings](docs/DIRECTOR_SETTINGS.md)** — Plain-English toggle guide for `UltimateAI_Director.ini`
-- **[Changelog](CHANGELOG.md)** — What changed in each update
-- **[Downloads / Releases](../../releases)** — Grab the latest zip (`v1.4.5`)
+- [Install, check, upgrade or remove the mod](docs/INSTALL.md)
+- [Choose a CPU strategy and compare play styles](docs/CPU_STRATEGIES.md)
+- [Change Director settings or restore the V4 defaults](docs/DIRECTOR_SETTINGS.md)
+- [What's changed](CHANGELOG.md)
